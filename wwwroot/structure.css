@@ -1,0 +1,73 @@
+/* For create, edit, delete pages */
+body {
+  background: #f7f7f7;
+  font-family: 'Lato', sans-serif;
+}
+.arrange-container {
+  max-width: 420px;
+  margin: 60px auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 36px 28px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.arrange-container h2 {
+  margin-bottom: 24px;
+  font-family: 'slumbersWeight', sans-serif;
+  font-size: 2em;
+  color: #333;
+}
+.arrange-container input,
+.arrange-container textarea,
+.arrange-container select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid #b0c4de;
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: inherit;
+  background: #f7fff7;
+  transition: border 0.2s;
+}
+.arrange-container input:focus,
+.arrange-container textarea:focus,
+.arrange-container select:focus {
+  outline: 2px solid #1E90FF;
+  border-color: #1E90FF;
+}
+.arrange-container button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #50C878 60%, #1E90FF 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-family: 'slumbersWeight', sans-serif;
+  cursor: pointer;
+  margin-top: 12px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.arrange-container button:hover {
+  background: linear-gradient(90deg, #1E90FF 60%, #50C878 100%);
+}
+.arrange-container a {
+  color: #1E90FF;
+  text-decoration: none;
+  transition: text-decoration 0.2s;
+}
+.arrange-container a:hover {
+  text-decoration: underline;
+}
+#updateError, #createError, #deleteError {
+  color: #e03a3a;
+  margin-top: 10px;
+  min-height: 20px;
+  text-align: center;
+  font-weight: 600;
+}

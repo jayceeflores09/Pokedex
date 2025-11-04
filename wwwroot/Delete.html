@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./New/dex.png" type="image/x-icon">
+    <title>Delete Pokémon</title>
+    <link rel="stylesheet" href="structure.css">
+    <style>
+      .arrange-container {
+        box-shadow: 0 8px 32px rgba(224,58,58,0.10), 0 1.5px 8px rgba(30,144,255,0.08);
+        border: 2px solid #e03a3a22;
+        background: linear-gradient(135deg, #fff7f7 60%, #fbe9e7 100%);
+        max-width: 400px;
+        margin: 40px auto;
+        border-radius: 18px;
+        padding: 32px 28px 24px 28px;
+      }
+      .poke-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .poke-header img {
+        width: 40px;
+        height: 40px;
+      }
+      .poke-label {
+        font-weight: 600;
+        color: #e03a3a;
+        margin-bottom: 2px;
+        display: block;
+      }
+      .delete-btn {
+        background: linear-gradient(90deg, #e03a3a 60%, #b71c1c 100%);
+        color: #fff;
+        font-weight: 700;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 0;
+        font-size: 1.1rem;
+        width: 100%;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .delete-btn:hover {
+        background: linear-gradient(90deg, #b71c1c 60%, #e03a3a 100%);
+      }
+      .poke-divider {
+        border: none;
+        border-top: 1.5px dashed #e03a3a55;
+        margin: 18px 0 12px 0;
+      }
+      #deleteError {
+        color: #d32f2f;
+        margin-top: 10px;
+        text-align: center;
+        font-weight: 600;
+      }
+      input[type="number"] {
+        border-radius: 6px;
+        border: 1px solid #e57373;
+        padding: 7px 10px;
+        margin-bottom: 8px;
+        font-size: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+    </style>
+</head>
+<body>
+    <div class="arrange-container">
+        <div class="poke-header">
+          <img src="./New/dex.png" alt="Pokédex">
+          <h2>Delete Pokémon</h2>
+        </div>
+        <form id="deleteForm" autocomplete="off">
+            <span class="poke-label">Enter Pokémon ID to Delete</span>
+            <input type="number" id="id" placeholder="ID" required min="1">
+            <hr class="poke-divider">
+            <button type="submit" class="delete-btn">Delete</button>
+        </form>
+        <div id="deleteError"></div>
+    </div>
+    <script>
+    document.getElementById('deleteForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = parseInt(document.getElementById('id').value);
+        const res = await fetch(`/api/Pokemon/${id}`, {
+            method: 'DELETE',
+            credentials: 'same-origin'
+        });
+        if (res.ok) {
+            window.location.href = 'index.html';
+        } else {
+            const err = await res.text();
+            document.getElementById('deleteError').innerText = err;
+        }
+    };
+    </script>
+</body>
+</html>

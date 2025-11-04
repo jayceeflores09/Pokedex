@@ -1,0 +1,85 @@
+{
+  "Files": [
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Create.html",
+      "PackagePath": "staticwebassets\\Create.html"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Delete.html",
+      "PackagePath": "staticwebassets\\Delete.html"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\02041db9-fb74-4718-9a84-8addccfdede4_007.png",
+      "PackagePath": "staticwebassets\\Images\\02041db9-fb74-4718-9a84-8addccfdede4_007.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\16aa3f10-c207-41a1-b255-1435d486540c_132.png",
+      "PackagePath": "staticwebassets\\Images\\16aa3f10-c207-41a1-b255-1435d486540c_132.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\4fff11f9-eb71-43de-bdbc-7ded77166f02_004.png",
+      "PackagePath": "staticwebassets\\Images\\4fff11f9-eb71-43de-bdbc-7ded77166f02_004.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\8c78f589-1718-4a05-bfab-8d3b02cf157f_448.png",
+      "PackagePath": "staticwebassets\\Images\\8c78f589-1718-4a05-bfab-8d3b02cf157f_448.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\ae2d81dd-3adb-4ea4-960d-35a4bbf77c0d_0025.png",
+      "PackagePath": "staticwebassets\\Images\\ae2d81dd-3adb-4ea4-960d-35a4bbf77c0d_0025.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\bab79234-a34b-4e0d-8c04-9dec799bfc08_150.png",
+      "PackagePath": "staticwebassets\\Images\\bab79234-a34b-4e0d-8c04-9dec799bfc08_150.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Images\\c61c770b-acca-4b79-87da-a5f3f791c927_001.png",
+      "PackagePath": "staticwebassets\\Images\\c61c770b-acca-4b79-87da-a5f3f791c927_001.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\New\\dex.png",
+      "PackagePath": "staticwebassets\\New\\dex.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\New\\okayy.png",
+      "PackagePath": "staticwebassets\\New\\okayy.png"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\Update.html",
+      "PackagePath": "staticwebassets\\Update.html"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\script.js",
+      "PackagePath": "staticwebassets\\script.js"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\structure.css",
+      "PackagePath": "staticwebassets\\structure.css"
+    },
+    {
+      "Id": "c:\\Users\\Acer\\Downloads\\POKEMON-DEX\\wwwroot\\style.css",
+      "PackagePath": "staticwebassets\\style.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.POKEMON-DEX.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.POKEMON-DEX.props",
+      "PackagePath": "build\\POKEMON-DEX.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.POKEMON-DEX.props",
+      "PackagePath": "buildMultiTargeting\\POKEMON-DEX.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.POKEMON-DEX.props",
+      "PackagePath": "buildTransitive\\POKEMON-DEX.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

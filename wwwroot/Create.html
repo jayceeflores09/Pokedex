@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./New/dex.png" type="image/x-icon">
+    <title>Create Pokémon</title>
+    <link rel="stylesheet" href="structure.css">
+    <style>
+      /* Modern card look */
+      .arrange-container {
+        box-shadow: 0 8px 32px rgba(80,200,120,0.12), 0 1.5px 8px rgba(30,144,255,0.08);
+        border: 2px solid #50C87822;
+        background: linear-gradient(135deg, #f7fff7 60%, #e0f7fa 100%);
+        max-width: 480px;
+        margin: 32px auto;
+        border-radius: 18px;
+        padding: 32px 28px 24px 28px;
+      }
+      .poke-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .poke-header img {
+        width: 40px;
+        height: 40px;
+      }
+      .poke-label {
+        font-weight: 600;
+        color: #1E90FF;
+        margin-bottom: 2px;
+        display: block;
+      }
+      .poke-row {
+        display: flex;
+        gap: 10px;
+      }
+      .poke-row > * {
+        flex: 1;
+      }
+      .poke-divider {
+        border: none;
+        border-top: 1.5px dashed #50C87855;
+        margin: 18px 0 12px 0;
+      }
+      .poke-img-preview {
+        display: block;
+        margin: 0 auto 10px auto;
+        max-width: 120px;
+        max-height: 120px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #1e90ff22;
+        object-fit: contain;
+      }
+      button[type="submit"] {
+        margin-top: 12px;
+        width: 100%;
+        background: linear-gradient(90deg, #50C878 60%, #1E90FF 100%);
+        color: #fff;
+        font-weight: 700;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 0;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button[type="submit"]:hover {
+        background: linear-gradient(90deg, #1E90FF 60%, #50C878 100%);
+      }
+      #createError {
+        color: #d32f2f;
+        margin-top: 10px;
+        text-align: center;
+        font-weight: 600;
+      }
+      input, select, textarea {
+        border-radius: 6px;
+        border: 1px solid #b0c4de;
+        padding: 7px 10px;
+        margin-bottom: 8px;
+        font-size: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      textarea {
+        min-height: 60px;
+        resize: vertical;
+      }
+    </style>
+</head>
+<body>
+    <div class="arrange-container">
+        <div class="poke-header">
+          <img src="./New/dex.png" alt="Pokédex">
+          <h2>Create Pokémon</h2>
+        </div>
+        <form id="createForm" enctype="multipart/form-data" autocomplete="off">
+            <span class="poke-label">Pokémon ID</span>
+            <input type="number" id="id" placeholder="ID" required min="1">
+            <span class="poke-label">Name</span>
+            <input type="text" id="name" placeholder="Name" required maxlength="32">
+            <div class="poke-row">
+              <div>
+                <span class="poke-label">Type 1</span>
+                <select id="type1" required>
+                  <option value="">Type 1</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Fire">Fire</option>
+                  <option value="Water">Water</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Grass">Grass</option>
+                  <option value="Ice">Ice</option>
+                  <option value="Fighting">Fighting</option>
+                  <option value="Poison">Poison</option>
+                  <option value="Ground">Ground</option>
+                  <option value="Flying">Flying</option>
+                  <option value="Psychic">Psychic</option>
+                  <option value="Bug">Bug</option>
+                  <option value="Rock">Rock</option>
+                  <option value="Ghost">Ghost</option>
+                  <option value="Dragon">Dragon</option>
+                  <option value="Dark">Dark</option>
+                  <option value="Steel">Steel</option>
+                  <option value="Fairy">Fairy</option>
+                </select>
+              </div>
+              <div>
+                <span class="poke-label">Type 2</span>
+                <select id="type2">
+                  <option value="">Type 2 (optional)</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Fire">Fire</option>
+                  <option value="Water">Water</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Grass">Grass</option>
+                  <option value="Ice">Ice</option>
+                  <option value="Fighting">Fighting</option>
+                  <option value="Poison">Poison</option>
+                  <option value="Ground">Ground</option>
+                  <option value="Flying">Flying</option>
+                  <option value="Psychic">Psychic</option>
+                  <option value="Bug">Bug</option>
+                  <option value="Rock">Rock</option>
+                  <option value="Ghost">Ghost</option>
+                  <option value="Dragon">Dragon</option>
+                  <option value="Dark">Dark</option>
+                  <option value="Steel">Steel</option>
+                  <option value="Fairy">Fairy</option>
+                </select>
+              </div>
+            </div>
+            <div class="poke-row">
+              <div>
+                <span class="poke-label">HP</span>
+                <input type="number" id="hp" placeholder="HP" required min="1" max="255">
+              </div>
+              <div>
+                <span class="poke-label">Attack</span>
+                <input type="number" id="attack" placeholder="Attack" required min="1" max="255">
+              </div>
+              <div>
+                <span class="poke-label">Defense</span>
+                <input type="number" id="defense" placeholder="Defense" required min="1" max="255">
+              </div>
+            </div>
+            <span class="poke-label">Description</span>
+            <textarea id="description" placeholder="Description" maxlength="256"></textarea>
+            <hr class="poke-divider">
+            <span class="poke-label">Image (optional)</span>
+            <input type="file" id="image" accept="image/*" onchange="previewImage(event)">
+            <img id="imgPreview" class="poke-img-preview" style="display:none;"/>
+            <button type="submit">Create</button>
+        </form>
+        <div id="createError"></div>
+    </div>
+    <script>
+    document.getElementById('createForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = new FormData();
+        formData.append('Id', document.getElementById('id').value);
+        formData.append('Name', document.getElementById('name').value);
+        formData.append('Type1', document.getElementById('type1').value);
+        formData.append('Type2', document.getElementById('type2').value);
+        formData.append('Hp', document.getElementById('hp').value);
+        formData.append('Attack', document.getElementById('attack').value);
+        formData.append('Defense', document.getElementById('defense').value);
+        formData.append('Description', document.getElementById('description').value);
+        if(document.getElementById('image').files[0]) {
+            formData.append('Image', document.getElementById('image').files[0]);
+        }
+        const res = await fetch('/api/Pokemon', {
+            method: 'POST',
+            credentials: 'same-origin',
+            body: formData
+        });
+        if (res.ok) {
+            window.location.href = 'index.html';
+        } else {
+            const err = await res.text();
+            document.getElementById('createError').innerText = err;
+        }
+    };
+
+    // Limit duplicate type 
+    const type1 = document.getElementById('type1');
+    const type2 = document.getElementById('type2');
+    function updateTypeOptions() {
+      const t1 = type1.value;
+      const t2 = type2.value;
+      for (const opt of type2.options) {
+        opt.disabled = t1 && opt.value === t1;
+      }
+      for (const opt of type1.options) {
+        if (opt.value) opt.disabled = t2 && opt.value === t2;
+      }
+    }
+    type1.addEventListener('change', updateTypeOptions);
+    type2.addEventListener('change', updateTypeOptions);
+
+    // Image preview
+    function previewImage(event) {
+      const img = document.getElementById('imgPreview');
+      const file = event.target.files[0];
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      } else {
+        img.src = '';
+        img.style.display = 'none';
+      }
+    }
+    </script>
+</body>
+</html>
